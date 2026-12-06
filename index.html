@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>English Hero · 语法王国大冒险</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="hud">
+      <span class="logo">English Hero</span>
+      <span id="hud-zone"></span>
+      <span id="hud-stars"></span>
+      <span class="spacer"></span>
+      <button class="btn small" id="btn-player">玩家</button>
+      <button class="btn small" id="btn-review">复习</button>
+      <button class="btn small" id="btn-bag">背包 (B)</button>
+      <button class="btn small" id="btn-tts"></button>
+      <button class="btn small" id="btn-sound"></button>
+    </header>
+    <div id="stage">
+      <canvas id="screen" width="320" height="192"></canvas>
+      <div id="banner"></div>
+      <div id="dialog" class="hidden"></div>
+      <div id="battle" class="hidden"></div>
+      <div id="bag" class="hidden"></div>
+    </div>
+    <div id="pad">
+      <div id="stick" class="stick" role="button" aria-label="移动摇杆">
+        <div class="stick-base"></div>
+        <div class="stick-knob"></div>
+      </div>
+      <div class="help">方向键 / WASD 移动　空格 / 回车 对话　B 打开背包</div>
+      <button id="btn-a">A</button>
+    </div>
+  </div>
+  <script src="js/util.js"></script>
+  <script src="js/profiles.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/npcs.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
