@@ -86,6 +86,13 @@
 
 ## 跑起来
 
+### 下载现成的 APK（平板最省事）
+
+到 [**Releases**](https://github.com/eggacher/english-hero/releases/latest) 下载 `english-hero-1.2.apk`：Android 7.0+、横屏、建议平板，安装后完全离线可玩。
+升级请**覆盖安装**（别卸载，进度存在本机；可以先在「玩家」面板导出存档保底）。
+
+### 浏览器
+
 ```bash
 # 浏览器（file:// 也行，无需服务器）
 open index.html
@@ -93,7 +100,7 @@ open index.html
 open "index.html?unlock=1"
 ```
 
-### Android APK（平板）
+### 自己构建 Android APK（平板）
 
 ```bash
 ./scripts/sync-web.sh          # 把网页复制进 android assets
