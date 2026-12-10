@@ -24,7 +24,9 @@ Pixel RPG for learning English grammar (primary → middle school). Pure HTML/JS
 - `android/` 是极简 WebView 外壳（Java，无 Kotlin/Capacitor）；网页资源由 `scripts/sync-web.sh` 复制进 `android/app/src/main/assets/www`，改了网页要重新构建。
 - 构建：`./scripts/build-apk.sh`（debug）或 `./scripts/build-apk.sh release` → 产物 `dist/english-hero-release.apk`。
   - 需要 JDK 17（脚本会用 `~/.gradle/jdks` 里的）和 `~/.gradle/wrapper/dists` 里的 Gradle；AGP 9.2.1 / compileSdk 36 / minSdk 24 / targetSdk 34。
-  - release 签名密钥：`~/.android/english-hero-release.keystore`，口令在 `android/keystore.properties`（都不入库；密钥丢了就没法覆盖升级）。
+  - release 签名密钥：`~/.android/english-hero-release.keystore`。
+  - **口令不进仓库**：存在 macOS 钥匙串（`security find-generic-password -a english-hero -s english-hero-keystore -w`），也可用 `EH_KS_PASS=... ./scripts/build-apk.sh release` 临时覆盖；构建期间才写 `android/keystore.properties`，结束就删（非 macOS 回落到 `~/.android/english-hero-keystore.pass`）。
+  - 密钥 + 口令要一起加密备份：丢了就再也无法覆盖升级（只能卸载重装、存档全丢）。
 - 页面用 `WebViewAssetLoader` 从 `https://appassets.androidplatform.net/assets/www/index.html` 加载，保证 localStorage 有正常源、不会被当临时数据清掉。
 - 网页与原生之间的约定：`window.EHNative`（`platform/toast/speak/exportText/importText/ttsReady`）、`window.EHBack()`（返回键，返回 true = 已处理）、`window.EH_IMPORT(text)`（原生选完存档文件回调）。
 - **WebView 里没有 `speechSynthesis`**：朗读走原生系统 TTS（`EHNative.speak`），浏览器里才走 `speechSynthesis`。
